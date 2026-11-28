@@ -294,7 +294,7 @@ notes(s, "Combines the paper's 'call for analysts' (Sect. 8.1) with what the exp
 // ---------- 15. closing ----------
 s = pres.addSlide({ masterName: "DARK", sectionTitle: "Takeaways" });
 s.addText("A projection is a hypothesis, not a photograph", { placeholder: "title" });
-s.addText("Paper: arxiv.org/abs/2501.10168 · Interactive guide: dr-reliability.github.io/guide\nCode, figures and slides: github.com/MeronDT/CMPE-255-Exploratory-data-analysis",
+s.addText("Paper: arxiv.org/abs/2501.10168 · Interactive guide: dr-reliability.github.io/guide\nCode, figures and slides: github.com/MeronDT/CMPE-255-Short-Story",
   { placeholder: "body" });
 s.addShape(pres.shapes.OVAL, { x: 10.6, y: 0.6, w: 1.9, h: 1.9, fill: { type: "none" },
   line: { color: C.accent1, width: 4 }, objectName: "spotlight-end" });

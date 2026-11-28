@@ -188,7 +188,7 @@ A projection is a hypothesis, not a photograph. This survey is a good map of the
 
 - Paper: [arXiv:2501.10168](https://arxiv.org/abs/2501.10168) (CHI '25, DOI [10.1145/3706598.3713551](https://doi.org/10.1145/3706598.3713551))
 - The authors' interactive reading guide: [dr-reliability.github.io/guide](https://dr-reliability.github.io/guide)
-- Code, figures and slides for this article: [github.com/MeronDT/CMPE-255-Exploratory-data-analysis](https://github.com/MeronDT/CMPE-255-Exploratory-data-analysis)
+- Code, figures and slides for this article: [github.com/MeronDT/CMPE-255-Short-Story](https://github.com/MeronDT/CMPE-255-Short-Story)
 - Slides: `<SlideShare link>`
 
 *Figures of the workflow model, taxonomy, clusters, corpus, selection pipeline and expert scores are redrawn from Jeon et al. (2025) for commentary. All experiment figures are my own.*
