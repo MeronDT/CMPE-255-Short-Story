@@ -29,18 +29,6 @@ pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFac
 pres.title = "Unveiling the High-dimensional Backstage: reliable DR for visual analytics";
 pres.subject = "CMPE 255 short story on Jeon et al., CHI 2025 (arXiv 2501.10168)";
 const C = pres.SchemeColor;
-// Speaker notes come from _notes/video_script.md ("## Slide N" sections) when present; otherwise the short fallback.
-const SCRIPT = {};
-const scriptPath = path.join(ROOT, "_notes", "video_script.md");
-if (fs.existsSync(scriptPath)) {
-  fs.readFileSync(scriptPath, "utf8").split(/^## Slide (\d+)[ \t]*\r?$/m).forEach((chunk, i, arr) => {
-    if (i % 2 === 1) SCRIPT[Number(chunk)] = arr[i + 1].trim();
-  });
-}
-const _addSlide = pres.addSlide.bind(pres);
-let slideNo = 0;
-pres.addSlide = (opts) => { const sl = _addSlide(opts); sl.__no = ++slideNo; return sl; };
-const notes = (sl, fallback) => sl.addNotes(SCRIPT[sl.__no] || fallback);
 const W = 13.333, H = 7.5;
 
 // ---------- layouts ----------
@@ -120,8 +108,6 @@ s.addShape(pres.shapes.OVAL, { x: 10.6, y: 0.6, w: 1.9, h: 1.9, fill: { type: "n
   line: { color: C.accent1, width: 4 }, objectName: "spotlight" });
 s.addText("Short story on Jeon, Lee, Kuo, Yang, Archambault, Ko, Fujiwara, Ma & Seo · ACM CHI 2025 · arXiv 2501.10168\nCMPE 255 Data Mining",
   { x: 0.8, y: 6.1, w: 11.7, h: 0.8, fontSize: 13, color: "C9CCE0", margin: 0, isTextBox: true, objectName: "byline" });
-notes(s, "Introduce the topic: dimensionality reduction (DR) is one of the core data-mining tools in this course. " +
-  "This CHI 2025 survey asks a simple question: when we look at a 2-D projection of high-dimensional data, how much can we trust what we see?");
 
 // ---------- 2. hook ----------
 pres.addSection({ title: "Motivation" });
@@ -131,9 +117,6 @@ s.addText([
   { text: "Ground truth: ", options: { bold: true } },
   { text: "A is tight, B is close to A, C is wide and far away. Only PCA keeps sizes and gaps; t-SNE and UMAP equalize cluster sizes and scramble distances, yet score higher on local metrics (T, C)." },
 ], { x: 0.6, y: 6.05, w: 12.1, h: 0.8, fontSize: 15, color: C.text1, margin: 0, isTextBox: true, objectName: "caption" });
-notes(s, "This is my own experiment, not from the paper. Three Gaussian clusters in 50 dimensions with different spreads and gaps. " +
-  "PCA preserves global geometry (Spearman of pairwise distances 0.95). t-SNE and UMAP make every cluster look the same size and move C next to A or B. " +
-  "Their trustworthiness and continuity are actually higher, because those metrics look only at local neighbourhoods. That tension is the whole paper in one picture.");
 
 // ---------- 3. paper at a glance ----------
 s = pres.addSlide({ masterName: "DARK", sectionTitle: "Motivation" });
@@ -144,7 +127,6 @@ const stats = [["133", "papers surveyed\n(1964 – 2024)"], ["6", "workflow stag
 stats.forEach(([n, l], i) => stat(s, 0.8 + i * 2.45, 2.0, 2.2, n, l, "stat" + i));
 s.addText("First survey dedicated to the reliability of visual analytics with dimensionality reduction. Published at ACM CHI 2025 (Yokohama). Authors from Seoul National Univ., UNIST, UC Davis, Newcastle Univ. and Linköping Univ.",
   { x: 0.8, y: 4.6, w: 11.7, h: 1.2, fontSize: 17, color: "E1E3EE", margin: 0, isTextBox: true, objectName: "glance-body" });
-notes(s, "Five numbers to remember. The contribution is not a new algorithm but a map of the field: a workflow model, a taxonomy, a meta-analysis that clusters the papers, and a list of open challenges.");
 
 // ---------- 4. method ----------
 pres.addSection({ title: "Survey design" });
@@ -155,21 +137,16 @@ bullets(s, [
   "39 seeds + 180 papers from their related work = 219 → screened to 141 → 133 after a unanimous three-author check",
   "Three coders, iterative thematic analysis; initial Cohen's κ = 0.63, refined over two rounds",
 ], 0.6, 4.85, 12.1, 2.0, 15);
-notes(s, "Standard systematic-review protocol. The interesting detail is that 85 keyword hits became 133 papers mostly via snowballing, so the corpus reaches back to 1964 projection pursuit work.");
 
 // ---------- 5. workflow ----------
 s = light("Architecture: the DR visual-analytics workflow", "Survey design");
 img(s, "fig01_workflow_model.png", 0.6, 1.3, 8.0, 5.4, "Workflow model with four machine stages and two analyst stages");
 card(s, 8.95, 1.45, 3.8, 2.4, "Machine side", "Preprocessing → DR → Quantitative evaluation → Visualization. Every stage has configurations an analyst must pick.", C.accent2, "c-machine");
 card(s, 8.95, 4.1, 3.8, 2.4, "Analyst side", "Sensemaking and Interaction close the loop: the analyst re-configures any stage and runs again.", C.accent3, "c-analyst");
-notes(s, "This is the paper's 'architecture'. Inspired by van Wijk's model of visualization and by the KDD process from Fayyad et al. 1996, which we covered in class. " +
-  "The key point: unreliability can enter at any machine stage, and the analyst's loop can amplify it.");
 
 // ---------- 6. taxonomy ----------
 s = light("A four-dimensional taxonomy", "Survey design");
 img(s, "fig02_taxonomy.png", 0.6, 1.3, 12.1, 5.6, "Taxonomy: stage, problem, aim, solution");
-notes(s, "Every paper gets tagged on four axes: where the problem originates, what kind of problem, what the paper aims for, and what it contributes. " +
-  "Turning each paper into a binary vector over these 23 categories is what makes the meta-analysis possible.");
 
 // ---------- 7. eight problems ----------
 s = light("Eight ways a projection can mislead", "Survey design");
@@ -188,8 +165,6 @@ probs.forEach(([h, b], i) => {
   const col = i % 4, row = Math.floor(i / 4);
   card(s, 0.6 + col * 3.1, 1.7 + row * 2.4, 2.85, 1.95, h, b, accents[col], "p" + i);
 });
-notes(s, "The eight problem classes. The first four are about the algorithm's output; the last four are about people. " +
-  "My experiments in the next section reproduce the first, second and fourth.");
 
 // ---------- 8. meta-analysis ----------
 pres.addSection({ title: "Findings" });
@@ -197,9 +172,6 @@ s = light("Meta-analysis: data mining the survey itself", "Findings");
 img(s, "fig03_cluster_imbalance.png", 0.6, 1.3, 7.9, 5.5, "Bar chart of six paper clusters");
 card(s, 8.85, 1.45, 3.9, 2.55, "How", "Binary taxonomy vectors, Jaccard distance; hierarchical, DBSCAN and HDBSCAN tuned by Bayesian optimization (100 iterations) on silhouette.", C.accent2, "c-how");
 card(s, 8.85, 4.25, 3.9, 2.45, "Result", "Hierarchical clustering wins: 7 clusters, silhouette 0.292, merged by hand to 6 roles.", C.accent3, "c-res");
-notes(s, "This is the most CMPE-255 part of the paper: the authors cluster their own literature. " +
-  "Pioneers build DR techniques (48 papers, 36%). Judges build metrics, Instructors give guidance, Explorers navigate subspaces, Explainers overlay distortions on plots, Architects build full VA systems. " +
-  "Note the silhouette of 0.292 is weak, which is why manual validation was needed.");
 
 // ---------- 9. imbalance ----------
 s = light("The imbalance: many new methods, little evaluation", "Findings");
@@ -212,7 +184,6 @@ bullets(s, [
 ], 8.5, 1.5, 4.3, 5.2, 16);
 s.addText("Authors' observation: t-SNE, UMAP and PCA dominate practice, even for tasks they handle poorly (density, global distances).",
   { x: 0.6, y: 5.0, w: 7.6, h: 1.4, fontSize: 15, italic: true, color: C.text2, margin: 0, isTextBox: true, objectName: "imb-quote" });
-notes(s, "The paper's headline finding. The field keeps inventing projections but rarely checks whether people read them correctly. That is why the authors call on the HCI community.");
 
 // ---------- 10. metrics ----------
 pres.addSection({ title: "Experiments" });
@@ -222,8 +193,6 @@ s.addText([
   { text: "Digits, 64-D → 2-D. ", options: { bold: true } },
   { text: "At k = 10 t-SNE wins clearly (T 0.986 vs PCA 0.816). At k = 400 PCA wins (0.819 vs 0.777). Global distance correlation: PCA 0.64, t-SNE 0.37, UMAP 0.27." },
 ], { x: 0.6, y: 6.0, w: 12.1, h: 0.8, fontSize: 15, color: C.text1, margin: 0, isTextBox: true, objectName: "tnc-caption" });
-notes(s, "The survey's Quantitative Evaluation stage has its own configuration: the metric and its hyperparameter. " +
-  "Trustworthiness and Continuity need a neighbourhood size k. Change k and the ranking of methods flips. Reporting one k is a reliability problem in itself.");
 
 // ---------- 11. configuration & instability ----------
 s = light("Suboptimal: one knob reshapes the picture", "Experiments");
@@ -233,8 +202,6 @@ bullets(s, [
   "The gaps between A, B and C cannot be read off any single setting",
   "The \"right\" setting depends on the task, which is exactly the paper's suboptimality problem",
 ], 9.5, 1.6, 3.25, 5.0, 16);
-notes(s, "One knob at a time, everything else fixed. This is my stand-in for an ablation study, since a survey has none of its own. " +
-  "Notice how the relative position of A, B and C changes with the setting.");
 
 s = light("Unstable: only the random seed changed", "Experiments");
 img(s, "fig10_seed_instability.png", 0.6, 1.3, 12.1, 4.65, "UMAP with three random seeds on digits");
@@ -242,8 +209,6 @@ s.addText([
   { text: "Same data, same settings. ", options: { bold: true } },
   { text: "Procrustes disparity between layouts reaches 0.31, yet trustworthiness stays at 0.975 – 0.978. A single quality score cannot tell you the layout moved." },
 ], { x: 0.6, y: 6.05, w: 12.1, h: 0.8, fontSize: 15, color: C.text1, margin: 0, isTextBox: true, objectName: "seed-caption" });
-notes(s, "Digit 0 stays isolated, but where 1 and 7 sit relative to the other digits changes from seed to seed. " +
-  "If an analyst reads meaning into the distance between two clusters, a different seed could tell a different story.");
 
 // ---------- 12. challenges ----------
 pres.addSection({ title: "Challenges" });
@@ -252,9 +217,6 @@ card(s, 0.6, 1.35, 3.9, 1.65, "1 · Human-centered evaluation", "Few user studie
 card(s, 4.7, 1.35, 3.9, 1.65, "2 · Beyond 2-D scatterplots", "3-D, immersive, torus or sphere layouts, parallel coordinates.", C.accent3, "ch2");
 card(s, 8.8, 1.35, 3.9, 1.65, "3 · Libraries", "Only one library in the corpus; nothing for the visualization stage.", C.accent4, "ch3");
 img(s, "fig06_expert_scores.png", 0.6, 3.2, 12.1, 3.65, "Heatmap of expert Likert scores");
-notes(s, "Eight experts (academia and industry, average h-index 15.5) rated each challenge on significance and urgency. " +
-  "All averages are above neutral. Challenge 2 is the least urgent (3.75), because even experts struggle to imagine alternatives to scatterplots. " +
-  "Completeness got only 3.38: experts think scalability and speed are missing.");
 
 // ---------- 13. related surveys ----------
 s = light("Where this survey sits among related work", "Challenges");
@@ -272,7 +234,6 @@ rel.forEach(([h, b], i) => {
   s.addText([{ text: h, options: { bold: true, breakLine: true } }, { text: b, options: { color: "4A4F66" } }],
     { x: 1.25, y, w: 11.4, h: 0.95, fontSize: 15, color: C.text1, valign: "top", margin: 0, isTextBox: true, objectName: "rel-t" + i });
 });
-notes(s, "The rubric asks to bring in other surveys. These five are cited by the paper and give the background: the earlier taxonomy of distortions, the large benchmark, the interaction survey, and two widely read practical warnings.");
 
 // ---------- 14. practitioner checklist ----------
 pres.addSection({ title: "Takeaways" });
@@ -289,7 +250,6 @@ checks.forEach(([h, b], i) => {
   const col = i % 3, row = Math.floor(i / 3);
   card(s, 0.6 + col * 4.1, 1.7 + row * 2.3, 3.85, 1.85, h, b, [C.accent2, C.accent3, C.accent4][col], "k" + i);
 });
-notes(s, "Combines the paper's 'call for analysts' (Sect. 8.1) with what the experiments showed. Use this slide to give your own opinion about which items matter most.");
 
 // ---------- 15. closing ----------
 s = pres.addSlide({ masterName: "DARK", sectionTitle: "Takeaways" });
@@ -298,7 +258,6 @@ s.addText("Paper: arxiv.org/abs/2501.10168 · Interactive guide: dr-reliability.
   { placeholder: "body" });
 s.addShape(pres.shapes.OVAL, { x: 10.6, y: 0.6, w: 1.9, h: 1.9, fill: { type: "none" },
   line: { color: C.accent1, width: 4 }, objectName: "spotlight-end" });
-notes(s, "Wrap up with your own opinion: what surprised you, what you would study next, and whether you agree with the call for more human-centered evaluation.");
 
 (async () => {
   await pres.writeFile({ fileName: OUT });
