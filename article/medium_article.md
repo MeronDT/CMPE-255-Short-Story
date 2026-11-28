@@ -7,7 +7,11 @@
 ![Same data, three stories](../figures/fig07_dr_distortion.png)
 *Three clusters in 50 dimensions, projected three ways. Which picture is true? (Figure by the author.)*
 
-Take a look at the three plots above. They show the same 600 points, which form three clusters in 50-dimensional space. I built the data so that I know the ground truth. Cluster A is tight and compact. Cluster B is a bit looser and sits right next to A. Cluster C is wide and very far from the other two. PCA, on the left, gets this right. A is small, B is next to it, and C is big and far away. t-SNE and UMAP tell a different story. All three clusters look about the same size, and the far-away cluster C ends up sitting next to the others as if it were a neighbour. On standard quality metrics, t-SNE and UMAP score *higher* than PCA (trustworthiness 0.918 and 0.888 vs. 0.867). By those usual checks, its the misleading pictures that score better. Anyone who has applied data mining or data science has made a plot like this and drawn conclusions from it. When clusters look separate, we call them separate. When two groups look far apart, we call them different. A recent survey from CHI 2025 asks how much of that we can actually trust.
+Take a look at the three plots above. They show the same 600 points, which form three clusters in 50-dimensional space. I built the data so that I know the ground truth. Cluster A is tight and compact. Cluster B is a bit looser and sits right next to A. Cluster C is wide and very far from the other two.
+
+PCA, on the left, gets this right. A is small, B is next to it, and C is big and far away. t-SNE and UMAP tell a different story. All three clusters look about the same size, and the far-away cluster C ends up sitting next to the others as if it were a neighbour. On standard quality metrics, t-SNE and UMAP score *higher* than PCA (trustworthiness 0.918 and 0.888 vs. 0.867). By those usual checks, it's the misleading pictures that score better.
+
+Anyone who has applied data mining or data science has made a plot like this and drawn conclusions from it. When clusters look separate, we call them separate. When two groups look far apart, we call them different. A recent survey from CHI 2025 asks how much of that we can actually trust.
 
 ## The paper
 
@@ -40,21 +44,21 @@ Three authors coded each paper through iterative thematic analysis. Their first 
 
 The paper's core structure is a workflow model with two kinds of stages. If you've seen the KDD process, it will look familiar, and the authors cite Fayyad et al. (1996) as one of their inspirations.
 
-**Machine stages**:
+**Machine stages:**
 
 - **Preprocessing:** cleaning, scaling and normalizing the data
 - **Dimensionality Reduction:** choosing a technique, its hyperparameters, its initialization, its objective function and its distance function
 - **Quantitative Evaluation:** scoring the projection with metrics, each of which has its own hyperparameters
 - **Visualization:** turning the 2-D coordinates into a picture, usually a scatterplot
 
-**Analyst Stages:**
+**Analyst stages:**
 
 - **Sensemaking:** reading patterns off the picture
 - **Interaction:** going back and changing something in any earlier stage
 
 The point of the model is that every stage involves a choice, and every choice can distort what the analyst ends up believing. The loop can make things worse, too: an analyst who likes a picture can keep tuning until the picture says what they hoped.
 
-## The Taxonomy: Eight ways a Projection can Mislead
+## The taxonomy: eight ways a projection can mislead
 
 ![Taxonomy](../figures/fig02_taxonomy.png)
 
@@ -82,7 +86,7 @@ The first four are problems with the algorithm's output. The last four are about
 
 ![Six clusters](../figures/fig03_cluster_imbalance.png)
 
-This section has the authors applying a meta-analysis, because the authors use data mining on their own literature. Each paper becomes a binary vector with one bit per taxonomy category. They compared hierarchical clustering, DBSCAN and HDBSCAN using Jaccard distance, and tuned each one's hyperparameters with 100 iterations of Bayesian optimization, using the silhouette coefficient as the target. Hierarchical clustering won, with seven clusters and a silhouette of 0.292. Two authors then reviewed the clusters by hand and merged two that had similar purposes. The result is six research roles:
+In this section the authors run a meta-analysis, using data mining on their own literature. Each paper becomes a binary vector with one bit per taxonomy category. They compared hierarchical clustering, DBSCAN and HDBSCAN using Jaccard distance, and tuned each one's hyperparameters with 100 iterations of Bayesian optimization, using the silhouette coefficient as the target. Hierarchical clustering won, with seven clusters and a silhouette of 0.292. Two authors then reviewed the clusters by hand and merged two that had similar purposes. The result is six research roles:
 
 - **Pioneer (48 papers):** new or improved DR techniques, both static ones and ones that update from user interaction
 - **Instructor (22):** guidance on choosing configurations, through reviews and experiments
@@ -91,16 +95,16 @@ This section has the authors applying a meta-analysis, because the authors use d
 - **Judge (17):** new evaluation metrics and strategies
 - **Explorer (6):** tools for exploring the many subspaces of high-dimensional data
 
-## The Finding: We keep Building, but rarely Check
+## The finding: we keep building, but rarely check
 
 Over a third of the field (36%) is building new projection techniques. Far fewer papers check whether those techniques help people reason correctly. Only 5 of the 22 Instructor papers include a human-centered experiment, and none of them examine preprocessing, even though something as simple as normalization can change which patterns appear. The authors also observe (though they say this is not yet validated) that t-SNE, UMAP and PCA dominate real-world practice, even for tasks they're known to handle poorly, such as judging cluster density or comparing global distances. Their verdict: low-level accuracy is well studied, while interpretability and domain knowledge are neglected.
 
-## My experiments:
+## My experiments
 
-A survey has no ablation study of its own, so I ran a few small ones to see the paper's problem classes for myself. The code is contained on my github. To score each projection I used **Trustworthiness and Continuity** (Venna & Kaski, 2006), which are among the metrics the survey covers most often, where:
+A survey has no ablation study of its own, so I ran a few small ones to see the paper's problem classes for myself. The code is on my [GitHub](https://github.com/MeronDT/CMPE-255-Short-Story). To score each projection I used **Trustworthiness and Continuity** (Venna & Kaski, 2006), which are among the metrics the survey covers most often, where:
 
-- **Trustworthiness** asks are the points that look close in 2-D actually close in the original space?
-- **Continuity** asks the reverse did the points that were close originally stay close in 2-D?
+- **Trustworthiness** asks: are the points that look close in 2-D actually close in the original space?
+- **Continuity** asks the reverse: did the points that were close originally stay close in 2-D?
 
 Both depend on a neighbourhood size *k*.
 
@@ -146,7 +150,7 @@ This isn't the first survey on DR for visualization, and reading it next to a fe
 
 What the CHI 2025 survey adds is the view across the whole workflow. It treats preprocessing, metrics, visualization and the human reader as equally able to introduce error, and it uses its own taxonomy to measure where the research community has, and hasn't, been looking.
 
-## My Input
+## My input
 
 **What I liked.** The workflow model is the most useful thing in the paper. It made me realize that I usually treat "run UMAP" as a single step, when in fact it involves at least five decisions, plus another two when I score the result. The meta-analysis is also a neat touch: using clustering to organize a clustering-heavy field is satisfying, and it turns "we think the field is imbalanced" into a number.
 
