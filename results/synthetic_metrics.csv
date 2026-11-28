@@ -1,0 +1,4 @@
+method,T@10,C@10,global_dist_spearman
+PCA,0.867,0.887,0.945
+t-SNE,0.918,0.926,0.612
+UMAP,0.888,0.912,0.408

@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+slides/build/node_modules/
+slides/build/package-lock.json
+_notes/
