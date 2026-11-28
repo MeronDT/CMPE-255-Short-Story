@@ -12,9 +12,8 @@ CMPE 255 (Data Mining) short story on the survey
 | Artifact | Link |
 |---|---|
 | Medium article | [Your Scatterplot Is Lying to You](https://medium.com/@meron.tesfandrias/your-scatterplot-is-lying-to-you-what-133-papers-say-about-trusting-t-sne-and-umap-90fdf9c84c4d) (source: [article/medium_article.md](article/medium_article.md)) |
-| Slides on SlideShare | `<SlideShare link>` |
-| Slides in this repo | [slides/dr_reliability_short_story.pdf](slides/dr_reliability_short_story.pdf) · [.pptx](slides/dr_reliability_short_story.pptx) |
-| Video walkthrough (10–15 min) | `<video link>` |
+| Slides | [PDF](slides/dr_reliability_short_story.pdf) · [PowerPoint (.pptx)](slides/dr_reliability_short_story.pptx) |
+| Video walkthrough | [YouTube](https://youtu.be/Dw8TNGj1dxM) |
 
 ## What the paper is about
 
@@ -38,11 +37,10 @@ Its contributions:
 │   └── make_figures.py        # regenerates every figure and results table
 ├── figures/                   # PNGs used in the article and slides
 ├── results/                   # CSV tables behind the figures
-├── slides/
-│   ├── dr_reliability_short_story.pptx
-│   ├── dr_reliability_short_story.pdf
-│   └── build/build_deck.js    # pptxgenjs script that builds the deck
-└── video/                     # recorded walkthrough (MP4)
+└── slides/
+    ├── dr_reliability_short_story.pptx
+    ├── dr_reliability_short_story.pdf
+    └── build/build_deck.js    # pptxgenjs script that builds the deck
 ```
 
 ## Figures
