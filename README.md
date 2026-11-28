@@ -11,7 +11,7 @@ CMPE 255 (Data Mining) short story on the survey
 
 | Artifact | Link |
 |---|---|
-| Medium article | `[<Medium link>](https://medium.com/@meron.tesfandrias/your-scatterplot-is-lying-to-you-what-133-papers-say-about-trusting-t-sne-and-umap-90fdf9c84c4d?sharedUserId=meron.tesfandrias)` (source: [article/medium_article.md](article/medium_article.md)) |
+| Medium article | [Your Scatterplot Is Lying to You](https://medium.com/@meron.tesfandrias/your-scatterplot-is-lying-to-you-what-133-papers-say-about-trusting-t-sne-and-umap-90fdf9c84c4d) (source: [article/medium_article.md](article/medium_article.md)) |
 | Slides on SlideShare | `<SlideShare link>` |
 | Slides in this repo | [slides/dr_reliability_short_story.pdf](slides/dr_reliability_short_story.pdf) · [.pptx](slides/dr_reliability_short_story.pptx) |
 | Video walkthrough (10–15 min) | `<video link>` |
