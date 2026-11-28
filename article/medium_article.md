@@ -5,7 +5,7 @@
 ---
 
 ![Same data, three stories](../figures/fig07_dr_distortion.png)
-*Three clusters in 50 dimensions, projected three ways. Which picture is true? (Figure by the author.)*
+*Three clusters in 50 dimensions, projected three ways. Which picture is true?*
 
 Take a look at the three plots above. They show the same 600 points, which form three clusters in 50-dimensional space. I built the data so that I know the ground truth. Cluster A is tight and compact. Cluster B is a bit looser and sits right next to A. Cluster C is wide and very far from the other two.
 
